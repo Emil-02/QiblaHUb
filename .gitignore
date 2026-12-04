@@ -67,3 +67,6 @@ web-version/
 # Release builds are published on GitHub Releases
 *.apk
 *.aab
+
+# Laporan .docx hasil buat_docx*.ps1 disimpan di GitHub Release "laporan-aik"
+Laporan_AIK/*.docx
