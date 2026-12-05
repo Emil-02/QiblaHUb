@@ -53,13 +53,31 @@ android {
 
     buildTypes {
         release {
-            // Falls back to debug signing when key.properties is absent.
+            // Debug signing is only used for local test builds when explicitly allowed
+            // (QIBLAHUB_ALLOW_DEBUG_SIGNING=true); see the release guard below.
             signingConfig = if (keystoreProperties.isNotEmpty()) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")
             }
         }
+    }
+}
+
+val allowDebugSigning = System.getenv("QIBLAHUB_ALLOW_DEBUG_SIGNING") == "true"
+
+gradle.taskGraph.whenReady {
+    val buildsRelease = allTasks.any {
+        it.project == project &&
+            (it.name.startsWith("assemble") || it.name.startsWith("bundle")) &&
+            it.name.endsWith("Release")
+    }
+    if (buildsRelease && keystoreProperties.isEmpty() && !allowDebugSigning) {
+        throw GradleException(
+            "android/key.properties tidak ditemukan. Build release tidak boleh memakai kunci debug. " +
+                "Buat key.properties (lihat README) atau set QIBLAHUB_ALLOW_DEBUG_SIGNING=true " +
+                "khusus untuk build uji lokal.",
+        )
     }
 }
 

@@ -64,8 +64,10 @@ flutter run
 flutter build apk --release --split-per-abi
 ```
 
-> 🔑 Untuk menandatangani build release dengan keystore sendiri, buat `android/key.properties`
-> (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Tanpa file itu build memakai debug key.
+> 🔑 Build release wajib ditandatangani dengan keystore sendiri: buat `android/key.properties`
+> (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Tanpa file itu build release akan gagal.
+> Untuk build uji lokal saja, jalankan dengan `QIBLAHUB_ALLOW_DEBUG_SIGNING=true flutter build apk --release`
+> (APK hasilnya memakai debug key dan jangan dibagikan).
 
 > ⚠️ Fitur kompas membutuhkan perangkat fisik — emulator tidak memiliki magnetometer.
 
